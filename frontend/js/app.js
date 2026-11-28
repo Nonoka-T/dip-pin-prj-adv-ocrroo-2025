@@ -33,6 +33,11 @@ function setControlsEnabled(enabled) {
 //Start up
 
 async function start() {
+    // Personalisation: use saved text size
+    const savedSize = preferences.loadTextSize();
+    textSizeSelect.value = savedSize;
+    preferences.applyTextSize(savedSize);
+
     setControlsEnabled(false);
 
     // Validation: check that we can connect to python server
@@ -170,6 +175,12 @@ document.addEventListener("keydown", function (event) {
     } else if (key === "r") {
         readCodeAtCurrentTime();
     }
+});
+
+//Personalisation
+textSizeSelect.addEventListener("change", function () {
+    preferences.saveTextSize(textSizeSelect.value);
+    showStatus(`Text size change to ${textSizeSelect.options[textSizeSelect.selectedIndex].text}`);
 });
 
 start();
