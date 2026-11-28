@@ -124,6 +124,28 @@ backButton.addEventListener("click", function () { skip(-5); });
 forwardButton.addEventListener("click", function () { skip(5); });
 readButton.addEventListener("click", readCodeAtCurrentTime);
 
+//Go to time line (client side validation
+timeForm.addEventListener("submit", function (event) {
+    event.preventDefault(); //stop the page from reloading
+
+    const message = validator.validate(timeInput.value);
+    if (message !== "") {
+        //Invalid: show error and do not send a request to the server
+        timeError.textContent = message;
+        timeInput.setAttribute("aria-invalid", "true");
+        timeInput.focus();
+        return;
+    }
+
+    timeError.textContent = "";
+    timeInput.removeAttribute("aria-invalid");
+
+    const seconds = Number(timeInput.value.trim());
+    player.pause();
+    player.currentTime = seconds;
+    readCode(seconds);
+});
+
 //keyboard shortcut
 document.addEventListener("keydown", function (event) {
     // Don't use shortcut while user is typing in a box
